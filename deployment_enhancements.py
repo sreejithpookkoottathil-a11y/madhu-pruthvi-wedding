@@ -53,6 +53,47 @@ style = """
 @media(max-height:700px) and (max-width:650px){
   #theatre .invite .couple-stage{height:56svh;max-height:calc(100svh - 230px)}
 }
+
+/* Responsive width correction: remove excessive nested margins on phones.
+   Keep the existing gold frame SVGs, decorative typography and content intact. */
+@media (max-width:650px){
+  .chapter.introduction,
+  .chapter.story,
+  .chapter.moment,
+  .chapter.events,
+  .chapter.memories,
+  .chapter.finale{
+    padding-left:6px!important;
+    padding-right:6px!important;
+  }
+  .introduction .chapter-inner,
+  .story .chapter-inner,
+  .moment .chapter-inner,
+  .events .chapter-inner,
+  .memories .chapter-inner,
+  .finale .chapter-inner{
+    width:100%!important;
+    max-width:100%!important;
+    padding-left:clamp(26px,6.5vw,34px)!important;
+    padding-right:clamp(26px,6.5vw,34px)!important;
+  }
+  .introduction .chapter-inner::before,
+  .story .chapter-inner::before,
+  .moment .chapter-inner::before,
+  .events .chapter-inner::before,
+  .memories .chapter-inner::before,
+  .finale .chapter-inner::before{
+    inset:7px!important;
+  }
+  .introduction .chapter-inner::after,
+  .story .chapter-inner::after,
+  .moment .chapter-inner::after,
+  .events .chapter-inner::after,
+  .memories .chapter-inner::after,
+  .finale .chapter-inner::after{
+    inset:3px!important;
+  }
+}
 """
 marker = "/* Approved enhancement set 1-4, 20 Dec 2026. */"
 if marker not in html:
