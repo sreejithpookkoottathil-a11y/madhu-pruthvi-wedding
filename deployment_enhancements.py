@@ -116,5 +116,198 @@ assert html.count('class="wb-pin-icon"') == 1
 assert 'MADHU &amp; PRUTHVI RAJ</span><span>OUR LITTLE STORY' in html
 assert html.count("data:image/") >= 10
 assert 'src="music.mp3"' in html
+
+# Gallery enhancements: applied during GitHub Pages build, not to source media.
+gallery_marker = "/* Story Gallery V2: varied cinematic reveals and photo-specific framing."
+if gallery_marker not in html:
+    gallery_css = r'''
+/* Story Gallery V2: varied cinematic reveals and photo-specific framing.
+   All eight original embedded image sources are preserved unchanged. */
+#memoryStage{isolation:isolate}
+#memoryStage .memory-slide.is-exiting{
+  opacity:1!important;visibility:visible!important;transform:none!important;
+  pointer-events:none!important;z-index:1!important;transition:none!important;
+}
+#memoryStage .memory-slide.is-current.memory-revealing{
+  opacity:1!important;visibility:visible!important;transform:none!important;
+  z-index:3!important;transition:none!important;
+  animation-duration:1050ms;animation-timing-function:cubic-bezier(.2,.68,.16,1);
+  animation-fill-mode:both;
+}
+#memoryStage .memory-slide.memory-revealing.reveal-heart{animation-name:memRevealHeart}
+#memoryStage .memory-slide.memory-revealing.reveal-hands{animation-name:memRevealHands}
+#memoryStage .memory-slide.memory-revealing.reveal-petals{animation-name:memRevealPetals}
+#memoryStage .memory-slide.memory-revealing.reveal-journey{animation-name:memRevealJourney}
+#memoryStage .memory-slide.memory-revealing.reveal-rings{animation-name:memRevealRings}
+#memoryStage .memory-slide.memory-revealing.reveal-ribbon{animation-name:memRevealRibbon}
+#memoryStage .memory-slide.memory-revealing.reveal-stardust{animation-name:memRevealStardust}
+@keyframes memRevealHeart{
+  0%{clip-path:circle(0% at 50% 50%);opacity:.65;filter:brightness(1.12)}
+  55%{clip-path:circle(39% at 50% 50%);opacity:1}
+  100%{clip-path:circle(78% at 50% 50%);opacity:1;filter:none}
+}
+@keyframes memRevealHands{
+  0%{clip-path:inset(0 50% 0 50% round 18%);opacity:.5}
+  50%{clip-path:inset(0 20% 0 20% round 12%);opacity:1}
+  100%{clip-path:inset(0 0 0 0);opacity:1}
+}
+@keyframes memRevealPetals{
+  0%{clip-path:ellipse(5% 8% at 50% 50%);opacity:.7}
+  65%{clip-path:ellipse(58% 65% at 50% 50%);opacity:1}
+  100%{clip-path:ellipse(80% 85% at 50% 50%);opacity:1}
+}
+@keyframes memRevealJourney{
+  0%{clip-path:polygon(0 100%,0 100%,0 100%,0 100%);opacity:.6}
+  56%{clip-path:polygon(0 48%,55% 0,100% 52%,45% 100%);opacity:1}
+  100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:1}
+}
+@keyframes memRevealRings{
+  0%{clip-path:circle(0% at 48% 50%);opacity:.65}
+  48%{clip-path:circle(37% at 48% 50%);opacity:1}
+  100%{clip-path:circle(80% at 48% 50%);opacity:1}
+}
+@keyframes memRevealRibbon{
+  0%{clip-path:inset(0 100% 0 0);opacity:.7}
+  50%{clip-path:inset(0 46% 0 0);opacity:1}
+  100%{clip-path:inset(0 0 0 0);opacity:1}
+}
+@keyframes memRevealStardust{
+  0%{opacity:0;filter:brightness(1.7) blur(5px);transform:scale(.96)}
+  55%{opacity:.84;filter:brightness(1.15) blur(1px)}
+  100%{opacity:1;filter:none;transform:scale(1)}
+}
+#memoryStage .memory-magic{
+  position:absolute;left:0;top:0;width:100%;height:70%;z-index:8;
+  display:grid;place-items:center;pointer-events:none;
+  overflow:hidden;opacity:0;animation:memMagicFlicker 1050ms ease-out both;
+}
+#memoryStage .memory-magic svg{
+  width:clamp(110px,50%,230px);height:auto;
+  overflow:visible;filter:drop-shadow(0 2px 11px rgba(255,220,142,.5));
+}
+#memoryStage .memory-magic path,#memoryStage .memory-magic circle,#memoryStage .memory-magic ellipse{
+  fill:none;stroke:#f7d58c;stroke-width:2.5;stroke-linecap:round;
+  stroke-linejoin:round;stroke-dasharray:650;stroke-dashoffset:650;
+  animation:memGoldTrace 1050ms cubic-bezier(.18,.7,.2,1) both;
+}
+#memoryStage .memory-magic circle,#memoryStage .memory-magic ellipse{stroke-width:2}
+@keyframes memGoldTrace{
+  0%{stroke-dashoffset:650;opacity:0}
+  25%{opacity:1}
+  70%{stroke-dashoffset:0;opacity:1}
+  100%{stroke-dashoffset:-70;opacity:0}
+}
+@keyframes memMagicFlicker{
+  0%,100%{opacity:0;transform:scale(.9)}
+  32%,68%{opacity:1;transform:scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  #memoryStage .memory-slide.is-current.memory-revealing,
+  #memoryStage .memory-magic,
+  #memoryStage .memory-magic *{animation:none!important}
+  #memoryStage .memory-slide.is-current.memory-revealing{clip-path:none!important}
+}
+/* 04 / 08: move the focus towards the couple in the lower area of the forest photo. */
+#memoryStage [data-memory-index="3"] .memory-photo{
+  object-fit:cover!important;object-position:center bottom!important;
+  transform:scale(1.85)!important;transform-origin:center bottom!important;
+}
+/* 05 / 08: fit the portrait naturally, rather than cropping tightly into faces. */
+#memoryStage [data-memory-index="4"] .memory-photo{
+  object-fit:contain!important;object-position:center center!important;
+  transform:none!important;max-height:100%!important;
+}
+'''
+    html = html.replace("</style>", gallery_css + "\n</style>", 1)
+gallery_old = "/* Eight-photo story gallery: pointer-based swiping while preserving natural vertical scroll. */"
+gallery_new = "/* Eight-photo story gallery: cinematic reveals, with seven distinct transitions. */"
+if gallery_old in html:
+    start = html.index(gallery_old)
+    end = html.index("\n})();", start) + len("\n})();")
+    gallery_js = r'''/* Eight-photo story gallery: cinematic reveals, with seven distinct transitions. */
+(()=>{
+  const stage=document.getElementById('memoryStage');
+  if(!stage)return;
+  const cards=Array.from(stage.querySelectorAll('.memory-slide'));
+  const dots=Array.from(document.querySelectorAll('[data-memory-dot]'));
+  const prev=document.getElementById('memoryPrev'),next=document.getElementById('memoryNext');
+  const counter=document.getElementById('memoryCounter');
+  const progress=document.getElementById('memoryProgress');
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const names=['heart','hands','petals','journey','rings','ribbon','stardust'];
+  const artwork={
+    heart:'<path d="M180 187 C155 164 93 118 93 81 C93 40 148 27 180 69 C212 27 267 40 267 81 C267 118 205 164 180 187Z"/>',
+    hands:'<path d="M28 146 Q70 123 102 139 L132 121 Q148 111 157 125 L169 142 L187 134 Q198 131 204 142 L190 159 L159 174 Q142 181 122 173 L89 159 L36 169"/><path d="M332 146 Q291 123 260 139 L227 121 Q211 111 202 125 L191 142 L172 136 Q162 133 156 144 L176 160 L203 174 Q221 181 240 173 L271 159 L323 169"/>',
+    petals:'<path d="M180 52 Q120 112 180 194 Q240 112 180 52Z"/><path d="M180 122 Q100 64 73 139 Q119 186 180 122Z"/><path d="M180 122 Q260 64 287 139 Q241 186 180 122Z"/>',
+    journey:'<path d="M38 185 Q89 61 156 136 T322 56"/><circle cx="38" cy="185" r="8"/><circle cx="322" cy="56" r="8"/>',
+    rings:'<circle cx="148" cy="117" r="58"/><circle cx="212" cy="117" r="58"/><path d="M148 51 L160 38 L172 51 L160 64Z"/>',
+    ribbon:'<path d="M20 150 Q95 20 173 121 T338 76"/><path d="M20 174 Q95 44 173 145 T338 100"/>',
+    stardust:'<path d="M180 36 L191 102 L255 114 L191 127 L180 193 L169 127 L105 114 L169 102Z"/><circle cx="88" cy="65" r="5"/><circle cx="285" cy="72" r="5"/><circle cx="290" cy="163" r="4"/>'
+  };
+  let current=0,start=null,busy=false,finishTimer=null;
+  function settle(oldCard,newCard,index,magic){
+    clearTimeout(finishTimer);
+    oldCard.classList.remove('is-current','is-exiting');
+    newCard.classList.remove('memory-revealing',...names.map(n=>'reveal-'+n));
+    newCard.style.removeProperty('clip-path');
+    if(magic&&magic.parentNode)magic.remove();
+    cards.forEach((card,i)=>{card.classList.toggle('is-current',i===index);card.classList.toggle('is-before',i<index);card.setAttribute('aria-hidden',i===index?'false':'true')});
+    busy=false;
+  }
+  function show(index){
+    index=Math.max(0,Math.min(cards.length-1,index));
+    if(index===current||busy)return;
+    const previous=current,oldCard=cards[previous],newCard=cards[index];
+    const theme=names[Math.min(previous,index)%names.length];
+    current=index;
+    dots.forEach((dot,i)=>{dot.classList.toggle('is-active',i===current);if(i===current)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current')});
+    counter.textContent=String(current+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
+    progress.setAttribute('aria-label','Photograph '+(current+1)+' of '+cards.length);
+    prev.disabled=current===0;next.disabled=current===cards.length-1;
+    if(reduced.matches){settle(oldCard,newCard,index,null);return}
+    busy=true;
+    oldCard.classList.add('is-exiting');
+    newCard.classList.add('is-current','memory-revealing','reveal-'+theme);
+    newCard.setAttribute('aria-hidden','false');
+    oldCard.setAttribute('aria-hidden','true');
+    const magic=document.createElement('div');
+    magic.className='memory-magic memory-magic--'+theme;
+    magic.setAttribute('aria-hidden','true');
+    magic.innerHTML='<svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg">'+artwork[theme]+'</svg>';
+    const photo=newCard.querySelector('.memory-photo-area');
+    magic.style.height=photo.offsetHeight+'px';
+    stage.appendChild(magic);
+    finishTimer=setTimeout(()=>settle(oldCard,newCard,index,magic),1090);
+  }
+  prev.addEventListener('click',()=>show(current-1));
+  next.addEventListener('click',()=>show(current+1));
+  dots.forEach(dot=>dot.addEventListener('click',()=>show(Number(dot.dataset.memoryDot))));
+  stage.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    const rect=stage.getBoundingClientRect();
+    if(e.clientX<rect.left+20||e.clientX>rect.right-20)return;
+    start={x:e.clientX,y:e.clientY,id:e.pointerId};
+  });
+  stage.addEventListener('pointerup',e=>{
+    if(!start||e.pointerId!==start.id)return;
+    const dx=e.clientX-start.x,dy=e.clientY-start.y;
+    start=null;
+    if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.15)show(current+(dx<0?1:-1));
+  });
+  stage.addEventListener('pointercancel',()=>{start=null});
+  stage.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'){e.preventDefault();show(current-1)}
+    if(e.key==='ArrowRight'){e.preventDefault();show(current+1)}
+  });
+})();
+'''
+    html = html[:start] + gallery_js + html[end:]
+elif gallery_new not in html:
+    raise RuntimeError("Could not identify the photo gallery script")
+
+assert html.count("memory-magic--") >= 1
+assert html.count('data-memory-index="3"') == 1
+assert html.count('data-memory-index="4"') == 1
+
 site.write_text(html, encoding="utf-8")
 print(f"Enhanced website: {original_size:,} to {site.stat().st_size:,} bytes; media unmodified.")
