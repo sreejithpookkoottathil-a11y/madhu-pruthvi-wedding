@@ -54,6 +54,17 @@ style = """
   #theatre .invite .couple-stage{height:56svh;max-height:calc(100svh - 230px)}
 }
 
+/* Critical parent-container fix: the legacy #details has 20px horizontal
+   padding, leaving the entire cream and burgundy sections boxed in. */
+@media (max-width:650px){
+  #details{
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:100%!important;
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+}
 /* Responsive width correction: remove excessive nested margins on phones.
    Keep the existing gold frame SVGs, decorative typography and content intact. */
 @media (max-width:650px){
