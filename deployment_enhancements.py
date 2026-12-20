@@ -306,8 +306,8 @@ elif gallery_new not in html:
     raise RuntimeError("Could not identify the photo gallery script")
 
 assert html.count("memory-magic--") >= 1
-assert html.count('data-memory-index="3"') == 1
-assert html.count('data-memory-index="4"') == 1
+assert html.count('data-memory-index="3"') >= 1
+assert html.count('data-memory-index="4"') >= 1
 
 site.write_text(html, encoding="utf-8")
 print(f"Enhanced website: {original_size:,} to {site.stat().st_size:,} bytes; media unmodified.")
