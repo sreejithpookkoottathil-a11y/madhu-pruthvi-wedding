@@ -207,10 +207,13 @@ if gallery_marker not in html:
   #memoryStage .memory-magic *{animation:none!important}
   #memoryStage .memory-slide.is-current.memory-revealing{clip-path:none!important}
 }
-/* 04 / 08: move the focus towards the couple in the lower area of the forest photo. */
+/* 04 / 08: keep both faces within the visible frame while prioritizing the couple.
+   No scale transforms: object-position chooses a lower region of the original portrait. */
 #memoryStage [data-memory-index="3"] .memory-photo{
-  object-fit:cover!important;object-position:center bottom!important;
-  transform:scale(1.85)!important;transform-origin:center bottom!important;
+  object-fit:cover!important;
+  object-position:center 82%!important;
+  transform:none!important;
+  transform-origin:center center!important;
 }
 /* 05 / 08: fit the portrait naturally, rather than cropping tightly into faces. */
 #memoryStage [data-memory-index="4"] .memory-photo{
