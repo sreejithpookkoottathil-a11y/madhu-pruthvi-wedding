@@ -135,7 +135,7 @@
       const detail = by('calDetail');
       const controls = [...calendar.querySelectorAll('[data-day]')];
       const reset = () => {
-        selected=null;detail.hidden=true;detail.innerHTML='';
+        selected=null;detail.hidden=true;detail.innerHTML='';detail.className='cal-detail';
         controls.forEach(c=>{c.setAttribute('aria-expanded','false');c.setAttribute('aria-pressed','false')});
       };
       const pin='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 10c0 5.5-8 11-8 11S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
@@ -144,6 +144,7 @@
         if(selected===day){reset();return}
         const ev=events[day];if(!ev)return;
         selected=day;
+        detail.className='cal-detail cal-detail--'+day;
         controls.forEach(c=>{
           const active=c.dataset.day===day;
           c.setAttribute('aria-expanded',String(active));
