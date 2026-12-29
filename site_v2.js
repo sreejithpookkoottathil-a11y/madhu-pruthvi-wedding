@@ -79,11 +79,18 @@
       calendar.className='wedding-calendar';
       calendar.setAttribute('aria-label','January 2027 wedding celebration calendar');
       const weekdays=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      /* Three small gold line-art motifs sit behind the readable date number.
+         Keep the entire date cell clickable, including the decoration. */
+      const motifs = {
+        '19':'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M17 14v28a8 8 0 1 1-5-7V21l23-5v24a8 8 0 1 1-5-7V12z"/><path d="M43 9l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>',
+        '20':'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M11 16c4 21 14 28 21 28s17-7 21-28"/><path d="M16 17c5 13 11 18 16 18s11-5 16-18"/><path d="M32 33l8 9-8 12-8-12z"/><circle cx="32" cy="44" r="3"/><circle cx="11" cy="16" r="3"/><circle cx="53" cy="16" r="3"/></svg>',
+        '22':'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 53C23 45 10 35 10 24c0-8 10-14 18-7l4 4 4-4c8-7 18-1 18 7 0 11-13 21-22 29z"/><path d="M48 9v9M43.5 13.5h9"/></svg>'
+      };
       const dates = [...Array.from({length:5},()=>'<span class="cal-cell" aria-hidden="true"></span>'),
           ...Array.from({length:31},(_,i)=>{
             const day=String(i+1);
             return '<div class="cal-cell">'+(events[day]
-              ? '<button type="button" class="cal-date" data-day="'+day+'" aria-expanded="false" aria-controls="calDetail" aria-label="January '+day+': '+events[day].name+'">'+day+'</button>'
+              ? '<button type="button" class="cal-date cal-date--'+day+'" data-day="'+day+'" aria-expanded="false" aria-controls="calDetail" aria-label="January '+day+': '+events[day].name+'"><span class="cal-motif">'+motifs[day]+'</span><span class="cal-number">'+day+'</span></button>'
               : '<span>'+day+'</span>')+'</div>';
           })].join('');
       calendar.innerHTML =
@@ -91,10 +98,7 @@
         '<p class="cal-intro">TAP A GOLDEN DATE TO REVEAL OUR CELEBRATION</p>'+
         '<div class="cal-grid" role="group" aria-label="January 2027">'+
         weekdays.map(d=>'<span class="cal-weekday">'+d+'</span>').join('')+dates+'</div>'+
-        '<div class="cal-legend" aria-label="Celebration dates">'+
-        '<button type="button" data-day="19" aria-pressed="false">19 · Sangeet</button>'+
-        '<button type="button" data-day="20" aria-pressed="false">20 · Wedding</button>'+
-        '<button type="button" data-day="22" aria-pressed="false">22 · Reception</button></div>'+
+        '<p class="cal-note">A little magic awaits behind each golden date. Tap to peek ✨</p>'+
         '<div id="calDetail" class="cal-detail" hidden aria-live="polite"></div>';
       shell.insertAdjacentElement('beforebegin',calendar);
       let selected = null;
