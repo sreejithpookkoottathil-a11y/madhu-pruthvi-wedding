@@ -312,5 +312,16 @@ assert html.count("memory-magic--") >= 1
 assert html.count('data-memory-index="3"') >= 1
 assert html.count('data-memory-index="4"') >= 1
 
+# Include lightweight UX enhancements after the approved base markup/scripts.
+# Separate files preserve the original embedded media and simplify future updates.
+if 'href="site_v2.css"' not in html:
+    if html.count("</head>") != 1:
+        raise RuntimeError("Unexpected document head")
+    html = html.replace("</head>", '<link rel="stylesheet" href="site_v2.css"/>\n<script>if("scrollRestoration" in history){history.scrollRestoration="manual"};window.scrollTo(0,0)</script>\n</head>', 1)
+if 'src="site_v2.js"' not in html:
+    if html.count("</body>") != 1:
+        raise RuntimeError("Unexpected document body")
+    html = html.replace("</body>", '<script src="site_v2.js" defer></script>\n</body>', 1)
+
 site.write_text(html, encoding="utf-8")
 print(f"Enhanced website: {original_size:,} to {site.stat().st_size:,} bytes; media unmodified.")
