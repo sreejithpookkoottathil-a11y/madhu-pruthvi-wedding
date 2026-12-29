@@ -1,0 +1,168 @@
+/* Madhu & Pruthvi Raj: intuitive mobile invitation update. */
+(() => {
+  'use strict';
+  const by = id => document.getElementById(id);
+  const music = by('weddingSong');
+  const curtain = by('tassel');
+  const root = document.documentElement;
+
+  /* Restore the beginning on browser refresh, including iOS Safari. */
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.addEventListener('pageshow', e => {
+    if (e.persisted) { window.location.reload(); return; }
+    requestAnimationFrame(() => window.scrollTo(0, 0));
+  });
+  if (window.location.hash) {
+    history.replaceState(history.state, '', location.pathname + location.search);
+  }
+  window.scrollTo(0, 0);
+
+  const scrollCue = by('next');
+  if (scrollCue) {
+    scrollCue.textContent = 'SCROLL DOWN TO EXPLORE OUR INVITATION';
+    scrollCue.setAttribute('aria-label', 'Scroll down to explore our invitation');
+  }
+
+  /* Prime audio in a genuine mobile user gesture (not muted autoplay).
+     iOS can block delayed play() calls after a CSS animation. */
+  if (curtain && music) {
+    music.loop = true;
+    music.playsInline = true;
+    music.setAttribute('playsinline','');
+    music.volume = .75;
+    music.preload = 'auto';
+    let primed = false;
+    const begin = () => {
+      if (by('music')?.getAttribute('aria-label') === 'Unmute music') return;
+      if (!music.paused && !music.ended) { primed = true; return; }
+      const result = music.play();
+      if (result && result.then) result.then(() => { primed=true; })
+        .catch(() => { primed=false; music.dataset.needsGesture='true'; });
+    };
+    const touchStart = () => { music.currentTime = music.currentTime > 0 ? music.currentTime : 0; begin(); };
+    curtain.addEventListener('pointerdown',touchStart,{passive:true});
+    curtain.addEventListener('touchstart',touchStart,{passive:true});
+    curtain.addEventListener('click', () => {
+      if (root.classList.contains('locked')) {
+        curtain.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
+      }
+      begin();
+    });
+    document.addEventListener('pointerdown',() => {
+      if (!root.classList.contains('locked') && music.paused && !music.dataset.userMuted) begin();
+    },{passive:true});
+    const musicButton=by('music');
+    musicButton?.addEventListener('click',()=>{
+      music.dataset.userMuted=musicButton.getAttribute('aria-label')==='Unmute music'?'true':'';
+    });
+    document.addEventListener('visibilitychange',()=>{
+      if (!document.hidden && !root.classList.contains('locked') && primed && !music.dataset.userMuted && music.paused) {
+        begin();
+      }
+    });
+  }
+
+  /* Replace three opaque page turns with a visible January calendar. */
+  const section = by('celebrations');
+  if (section) {
+    const venueD='Vidya Bharati Sabha Bhavan, Yalakki Shettar Colony, Dharwad, Karnataka 580004, India';
+    const venueB='Sri Dharmasthala Manjunatha Swamy Kalyana Mantapa, Bull Temple Road, Basavanagudi, Bengaluru, Karnataka 560004, India';
+    const maps = address=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(address);
+    const events = {
+      '19':{name:'Sangeet',day:'Tuesday',time:'6:00 PM onwards',venue:'Vidya Bharati Sabha Bhavan',address:'Yalakki Shettar Colony, Dharwad, Karnataka 580004',url:maps(venueD),description:'An evening of music, dance & celebration'},
+      '20':{name:'Wedding Ceremony',day:'Wednesday',time:'Muhurta at 12:40 PM',venue:'Vidya Bharati Sabha Bhavan',address:'Yalakki Shettar Colony, Dharwad, Karnataka 580004',url:maps(venueD),description:'The sacred celebration'},
+      '22':{name:'Wedding Reception',day:'Friday',time:'6:30 PM onwards',venue:'Sri Dharmasthala Manjunatha Swamy Kalyana Mantapa',address:'Bull Temple Road, Basavanagudi, Bengaluru, Karnataka 560004',url:maps(venueB),description:'A joyful evening together'}
+    };
+    const shell = section.querySelector('.wedding-book-shell');
+    if (shell) {
+      const calendar = document.createElement('div');
+      calendar.className='wedding-calendar';
+      calendar.setAttribute('aria-label','January 2027 wedding celebration calendar');
+      const weekdays=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      const dates = [...Array.from({length:5},()=>'<span class="cal-cell" aria-hidden="true"></span>'),
+          ...Array.from({length:31},(_,i)=>{
+            const day=String(i+1);
+            return '<div class="cal-cell">'+(events[day]
+              ? '<button type="button" class="cal-date" data-day="'+day+'" aria-expanded="false" aria-controls="calDetail" aria-label="January '+day+': '+events[day].name+'">'+day+'</button>'
+              : '<span>'+day+'</span>')+'</div>';
+          })].join('');
+      calendar.innerHTML =
+        '<div class="cal-month">January 2027</div>'+
+        '<p class="cal-intro">TAP A GOLDEN DATE TO REVEAL OUR CELEBRATION</p>'+
+        '<div class="cal-grid" role="group" aria-label="January 2027">'+
+        weekdays.map(d=>'<span class="cal-weekday">'+d+'</span>').join('')+dates+'</div>'+
+        '<div class="cal-legend" aria-label="Celebration dates">'+
+        '<button type="button" data-day="19" aria-pressed="false">19 · Sangeet</button>'+
+        '<button type="button" data-day="20" aria-pressed="false">20 · Wedding</button>'+
+        '<button type="button" data-day="22" aria-pressed="false">22 · Reception</button></div>'+
+        '<div id="calDetail" class="cal-detail" hidden aria-live="polite"></div>';
+      shell.insertAdjacentElement('beforebegin',calendar);
+      let selected = null;
+      const detail = by('calDetail');
+      const controls = [...calendar.querySelectorAll('[data-day]')];
+      const reset = () => {
+        selected=null;detail.hidden=true;detail.innerHTML='';
+        controls.forEach(c=>{c.setAttribute('aria-expanded','false');c.setAttribute('aria-pressed','false')});
+      };
+      const pin='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 10c0 5.5-8 11-8 11S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+      const select=day=>{
+        if(selected===day){reset();return}
+        const ev=events[day];if(!ev)return;
+        selected=day;
+        controls.forEach(c=>{
+          const active=c.dataset.day===day;
+          c.setAttribute('aria-expanded',String(active));
+          c.setAttribute('aria-pressed',String(active));
+        });
+        detail.innerHTML=
+          '<div class="cal-label">'+ev.day.toUpperCase()+' · '+day+' JANUARY 2027</div>'+
+          '<h3>'+ev.name+'</h3><p><em>'+ev.description+'</em></p>'+
+          '<p><strong>'+ev.time+'</strong></p>'+
+          '<p class="cal-venue">'+ev.venue+'</p>'+
+          '<p>'+ev.address+'</p>'+
+          '<a class="cal-directions" href="'+ev.url+'" target="_blank" rel="noopener noreferrer" aria-label="Open Google Maps directions to '+ev.venue+'">'+pin+' VIEW DIRECTIONS ↗</a>'+
+          '<button type="button" class="cal-close">↑ Back to calendar</button>';
+        detail.hidden=false;
+        detail.querySelector('.cal-close').addEventListener('click',()=>{
+          reset();calendar.scrollIntoView({behavior:'smooth',block:'center'});
+        });
+      };
+      calendar.addEventListener('click',e=>{
+        const button=e.target.closest('button[data-day]');
+        if(button)select(button.dataset.day);
+      });
+      /* Leaving this section restores the three highlighted dates. */
+      if ('IntersectionObserver' in window) {
+        const observer=new IntersectionObserver(entries=>{
+          if(!entries[0].isIntersecting && selected!==null)reset();
+        },{threshold:0});
+        observer.observe(calendar);
+      }
+    }
+  }
+
+  /* Restore all eight original embedded photographs and captions in a
+     scrollable, staggered layout, so no one must discover a hidden slider. */
+  const memories = by('memories');
+  const stage=by('memoryStage');
+  const album=by('memoryAlbum');
+  if (memories && stage && album) {
+    const figures = [...stage.querySelectorAll('figure[data-memory-index]')]
+      .sort((a,b)=>Number(a.dataset.memoryIndex)-Number(b.dataset.memoryIndex));
+    if(figures.length===8){
+      const collage=document.createElement('div');
+      collage.className='memory-collage';
+      collage.setAttribute('aria-label','Our eight photographs and memories');
+      figures.forEach((fig,i)=>{
+        fig.classList.remove('memory-slide','is-current','is-before','is-exiting','memory-revealing');
+        fig.classList.add('memory-collage-item');
+        fig.removeAttribute('aria-hidden');
+        fig.setAttribute('aria-label','Memory '+(i+1)+' of 8');
+        const img=fig.querySelector('img');
+        if(img){img.loading=i<2?'eager':'lazy';img.removeAttribute('style')}
+        collage.appendChild(fig);
+      });
+      album.insertAdjacentElement('afterend',collage);
+    }
+  }
+})();
