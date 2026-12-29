@@ -157,3 +157,44 @@
   .wedding-calendar .cal-grid{gap:clamp(3px,.8vw,6px)}
   .wedding-calendar .cal-date{border-radius:9px}
 }
+
+/* Calendar discovery affordances and delicate celebration-specific couple sketches. */
+.wedding-calendar .cal-note{
+  display:block;transform-origin:center;
+  animation:calNoteInvite 2.7s ease-in-out infinite;
+}
+.wedding-calendar .cal-date:not([aria-expanded="true"]){
+  transform-origin:center center;
+  animation:calDateInvite 3.2s ease-in-out infinite;
+  will-change:transform;
+}
+.wedding-calendar .cal-date--20:not([aria-expanded="true"]){animation-delay:.45s}
+.wedding-calendar .cal-date--22:not([aria-expanded="true"]){animation-delay:.9s}
+.wedding-calendar .cal-date[aria-expanded="true"]{
+  animation:none!important;transform:none!important;
+}
+@keyframes calNoteInvite{
+  0%,100%{transform:scale(1);opacity:1}
+  48%{transform:scale(1.035);opacity:.88}
+}
+@keyframes calDateInvite{
+  0%,100%{transform:scale(1);box-shadow:0 2px 6px rgba(114,65,30,.10)}
+  46%{transform:scale(1.065);box-shadow:0 4px 12px rgba(145,98,35,.27)}
+}
+.wedding-calendar .cal-detail{
+  position:relative;isolation:isolate;overflow:hidden;
+}
+.wedding-calendar .cal-detail .cal-couple-art{
+  position:absolute;z-index:0;inset:5% 0 3%;
+  display:flex;align-items:center;justify-content:center;
+  opacity:.17;pointer-events:none;
+}
+.wedding-calendar .cal-detail .cal-couple-art svg{
+  width:92%;height:100%;max-height:410px;object-fit:contain;
+}
+.wedding-calendar .cal-detail > :not(.cal-couple-art){
+  position:relative;z-index:1;
+}
+@media(prefers-reduced-motion:reduce){
+  .wedding-calendar .cal-note,.wedding-calendar .cal-date{animation:none!important}
+}
