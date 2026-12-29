@@ -7,7 +7,7 @@
   font-weight:900!important;letter-spacing:.09em!important;
   color:#fff0c7!important;text-shadow:0 0 16px rgba(255,222,137,.7)!important;
   animation:pullAttention 1.15s ease-in-out infinite!important;
-  white-space:nowrap;bottom:-9px!important;
+  white-space:nowrap;bottom:-57px!important;
 }
 #pullLabel::before{
   content:'↓ ↓'!important;font-size:clamp(24px,7vw,37px)!important;
@@ -91,7 +91,7 @@
 #memories .memory-collage-item:nth-child(4n+3){transform:rotate(.7deg)!important}
 #memories .memory-collage-item .memory-photo-area{height:auto!important;max-height:none!important;
  background:transparent!important;display:block!important;overflow:hidden;
- border:clamp(4px,1vw,8px) solid #fff6e7;box-shadow:0 12px 24px rgba(12,3,7,.35)}
+ border:0!important;outline:0!important;box-shadow:none!important}
 #memories .memory-collage-item .memory-photo-glow{display:none!important}
 #memories .memory-collage-item .memory-photo{display:block!important;position:relative!important;
  width:100%!important;height:auto!important;max-height:none!important;max-width:100%!important;
