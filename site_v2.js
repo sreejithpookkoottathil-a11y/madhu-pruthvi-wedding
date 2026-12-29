@@ -32,12 +32,21 @@
     music.volume = .75;
     music.preload = 'auto';
     let primed = false;
+    let pausedForBackground = false;
+    let resumeOnReturn = false;
+    const isVisible = () => !document.hidden && document.visibilityState !== 'hidden';
+    const isUserMuted = () => music.dataset.userMuted === 'true' ||
+      by('music')?.getAttribute('aria-label') === 'Unmute music';
     const begin = () => {
-      if (by('music')?.getAttribute('aria-label') === 'Unmute music') return;
+      // Never start or restart the soundtrack while another app/tab is foregrounded.
+      if (!isVisible() || isUserMuted()) return;
       if (!music.paused && !music.ended) { primed = true; return; }
       const result = music.play();
-      if (result && result.then) result.then(() => { primed=true; })
-        .catch(() => { primed=false; music.dataset.needsGesture='true'; });
+      if (result && result.then) result.then(() => {
+        primed = true;
+        // Some mobile browsers resolve play() after the page has already been hidden.
+        if (!isVisible()) music.pause();
+      }).catch(() => { music.dataset.needsGesture='true'; });
     };
     const touchStart = () => { music.currentTime = music.currentTime > 0 ? music.currentTime : 0; begin(); };
     curtain.addEventListener('pointerdown',touchStart,{passive:true});
@@ -55,11 +64,32 @@
     musicButton?.addEventListener('click',()=>{
       music.dataset.userMuted=musicButton.getAttribute('aria-label')==='Unmute music'?'true':'';
     });
-    document.addEventListener('visibilitychange',()=>{
-      if (!document.hidden && !root.classList.contains('locked') && primed && !music.dataset.userMuted && music.paused) {
-        begin();
-      }
+    // Pause promptly when visitors leave for another app, tab or the home screen.
+    // Only resume playback if it was interrupted by leaving, never if manually muted.
+    const pauseForLeaving = () => {
+      if (!pausedForBackground) resumeOnReturn = !music.paused && !isUserMuted();
+      pausedForBackground = true;
+      if (!music.paused) music.pause();
+    };
+    const resumeAfterReturn = () => {
+      if (!isVisible()) return;
+      if (!pausedForBackground) return;
+      pausedForBackground = false;
+      const shouldResume = resumeOnReturn && !isUserMuted() && !root.classList.contains('locked');
+      resumeOnReturn = false;
+      if (shouldResume) begin();
+    };
+    document.addEventListener('visibilitychange', () => {
+      if (!isVisible()) pauseForLeaving();
+      else resumeAfterReturn();
     });
+    window.addEventListener('pagehide', pauseForLeaving);
+    window.addEventListener('blur', () => {
+      // On iOS, leaving WhatsApp's webview may blur before visibilitychange.
+      if (!document.hasFocus()) pauseForLeaving();
+    });
+    window.addEventListener('focus', resumeAfterReturn);
+    window.addEventListener('pageshow', resumeAfterReturn);
   }
 
   /* Replace three opaque page turns with a visible January calendar. */
