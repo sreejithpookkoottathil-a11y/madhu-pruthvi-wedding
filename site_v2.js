@@ -140,29 +140,6 @@
       };
       const pin='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 10c0 5.5-8 11-8 11S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 
-      // Restrained champagne-gold line drawings behind each occasion's details.
-      // SVG paths are decorative only and never intercept clicks.
-      const lineArt = {
-        '19': `<g stroke="#b58e55" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="130" cy="68" r="19"/><path d="M115 52q15-18 30 0M115 88l-20 49 13 62 42 0 15-59-19-52M106 113Q80 88 59 69l-19 15M148 110q19-27 31-41l20 20M109 196l-15 58 20 8 27-61 16 61 21-8-16-62"/>
-          <circle cx="248" cy="62" r="18"/><path d="M232 53q16-25 33 0l6 25M230 83l-25 47 17 30-39 47q73 34 142-4l-43-48 13-30-25-42M219 104q-20-23-35-30M282 106q30-16 37-43l-15-18M233 205l-14 60M272 207l17 58"/>
-          <path d="M194 24l5 12 12 5-12 5-5 12-5-12-12-5 12-5M311 125l4 8 8 4-8 4-4 8-4-8-8-4 8-4"/>
-          </g>`,
-        '20': `<g stroke="#b58e55" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="129" cy="64" r="18"/><path d="M112 53q16-22 35 0M109 86q22 14 39 0l20 53-16 32-11 84h-43l-5-92 7-40 9-37M100 118l-16 37 20 21M160 118l18 22 21 2"/>
-          <path d="M102 164q22 12 52 0M101 177q22 16 53 0M108 189l-2 65M131 191l13 64M110 255l-15 10M145 255l15 10"/>
-          <circle cx="238" cy="64" r="19"/><path d="M220 48q18-23 36 0l3 45-11 20M220 86l-18 24 4 78-29 64q68 30 128-2l-31-77 2-67-24-21M210 124l-11 22 0 0M269 122l17 38"/>
-          <path d="M206 130q25 16 63 0M218 129q-2 69-27 116M249 132q14 67 41 110M220 180q24 19 46 7M211 253l-8 15M274 253l12 15"/>
-          <path d="M176 139q8 5 23 7M176 139l-14 16M199 146l8-18M236 82q5 18 0 33M228 80q10 12 20 0"/>
-          </g>`,
-        '22': `<g stroke="#b58e55" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="126" cy="67" r="18"/><path d="M110 54q14-17 32 0M106 85l-18 26 12 66h53l13-66-22-26M106 85l20 42 19-42M111 93l15 33-13 16 16 29 16-29-19-16M121 131l5 14"/>
-          <path d="M100 170l-5 79 24 1 6-62 9 63 24-2-6-79M98 249l-12 13M156 249l14 13M90 120l-19 37 19 12M164 119l17 30 13-1"/>
-          <circle cx="249" cy="68" r="18"/><path d="M234 51q18-20 33 5l4 45M231 84l-22 37-5 50-43 74q89 40 166-2l-45-76-10-49-17-33M217 124q31 15 61-1M217 138q-7 44-44 97M273 139q20 56 42 98"/>
-          <path d="M213 111l-18 30-2 7M286 112l18 35M194 148l-14 2M180 150l-12-3M218 242q31 18 60 1"/>
-          </g>`
-      };
-      const illustration = day => '<div class="cal-couple-art" aria-hidden="true"><svg viewBox="0 0 360 290" xmlns="http://www.w3.org/2000/svg" focusable="false">'+lineArt[day]+'</svg></div>';
       const select=day=>{
         if(selected===day){reset();return}
         const ev=events[day];if(!ev)return;
@@ -173,7 +150,6 @@
           c.setAttribute('aria-pressed',String(active));
         });
         detail.innerHTML=
-          illustration(day)+
           '<div class="cal-label">'+ev.day.toUpperCase()+' · '+day+' JANUARY 2027</div>'+
           '<h3>'+ev.name+'</h3><p><em>'+ev.description+'</em></p>'+
           '<p><strong>'+ev.time+'</strong></p>'+
