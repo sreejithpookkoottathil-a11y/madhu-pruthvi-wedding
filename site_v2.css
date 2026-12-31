@@ -303,8 +303,8 @@
 /* Chapter-level music button: position within each invitation section,
    never overlay a random part of the phone screen while scrolling. */
 #theatre .controlbar{position:absolute!important}
-main > section:not(#theatre){position:relative}
-main > section:not(#theatre) > .chapter-music-toggle{
+#details > section.chapter{position:relative}
+#details > section.chapter > .chapter-music-toggle{
   position:absolute;top:clamp(20px,3vw,40px);right:clamp(24px,4vw,55px);
   z-index:18;width:43px;height:43px;display:grid;place-items:center;
   border:1px solid rgba(220,180,112,.65);border-radius:50%;
@@ -313,12 +313,12 @@ main > section:not(#theatre) > .chapter-music-toggle{
   box-shadow:0 4px 16px rgba(25,5,13,.2);
   padding:0;cursor:pointer;touch-action:manipulation;
 }
-main > section.introduction > .chapter-music-toggle,
-main > section.events > .chapter-music-toggle{
+#details > section.introduction > .chapter-music-toggle,
+#details > section.events > .chapter-music-toggle{
   color:#512735;background:#fff5e7;
 }
 @media(max-width:650px){
-  main > section:not(#theatre) > .chapter-music-toggle{
+  #details > section.chapter > .chapter-music-toggle{
     top:22px;right:clamp(20px,6vw,34px);width:40px;height:40px;
   }
 }
