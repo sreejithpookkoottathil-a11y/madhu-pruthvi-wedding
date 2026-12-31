@@ -26,7 +26,8 @@
       btn.type = 'button';
       btn.className = 'chapter-music-toggle';
       btn.addEventListener('click', () => masterMusicButton.click());
-      section.appendChild(btn);
+      const anchor = section.querySelector('.chapter-inner') || section;
+      anchor.appendChild(btn);
       pageMusicButtons.push(btn);
     });
     new MutationObserver(syncMusicButtons).observe(masterMusicButton,{attributes:true,attributeFilter:['aria-label']});
