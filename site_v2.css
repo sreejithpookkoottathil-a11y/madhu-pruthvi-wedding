@@ -461,3 +461,56 @@
   outline:2px solid #b78b45;outline-offset:2px;
 }
 #finale .wedding-countdown .wc-country-empty{margin:12px 3px;color:#77535b;font-size:13px}
+
+/* Countdown dropdown legibility and unmistakable expand affordance. */
+#finale .wedding-countdown #wc-country-trigger{
+  min-height:54px!important;
+  padding:12px 17px!important;
+  background-color:#fff9f0!important;
+  color:#381823!important;
+  -webkit-text-fill-color:#381823!important;
+  font-family:Manrope,Arial,sans-serif!important;
+  font-size:18px!important;
+  font-weight:700!important;
+  line-height:1.35!important;
+}
+#finale .wedding-countdown #wc-country-chosen{
+  display:block!important;
+  flex:1;
+  min-width:0;
+  color:#381823!important;
+  -webkit-text-fill-color:#381823!important;
+  opacity:1!important;
+  font-size:18px!important;
+  font-weight:700!important;
+  text-shadow:none!important;
+  overflow-wrap:anywhere;
+}
+#finale .wedding-countdown #wc-country-trigger .wc-chevron{
+  flex:none;
+  width:34px;height:34px;
+  display:grid;place-items:center;
+  border-radius:9px;
+  background:#f0e0c8;
+  border:1px solid #b78c56;
+  color:#542635!important;
+  transform:none!important;
+}
+#finale .wedding-countdown #wc-country-trigger .wc-chevron-shape{
+  display:block;
+  width:10px;height:10px;
+  border-right:3px solid #542635;
+  border-bottom:3px solid #542635;
+  transform:translateY(-2px) rotate(45deg);
+  transition:transform .18s ease;
+}
+#finale .wedding-countdown #wc-country-trigger[aria-expanded="true"] .wc-chevron{
+  transform:none!important;
+}
+#finale .wedding-countdown #wc-country-trigger[aria-expanded="true"] .wc-chevron-shape{
+  transform:translateY(3px) rotate(225deg);
+}
+@media(max-width:420px){
+ #finale .wedding-countdown #wc-country-chosen{font-size:17px!important}
+ #finale .wedding-countdown #wc-country-trigger{font-size:17px!important}
+}
