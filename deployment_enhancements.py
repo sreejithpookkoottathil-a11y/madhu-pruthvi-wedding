@@ -314,14 +314,25 @@ assert html.count('data-memory-index="4"') >= 1
 
 # Include lightweight UX enhancements after the approved base markup/scripts.
 # Separate files preserve the original embedded media and simplify future updates.
-if 'href="site_v2.css"' not in html:
+# Stamp each asset URL with a content-based version. This prevents mobile browsers
+# and WhatsApp's in-app browser from reusing stale CSS and JavaScript after deploy.
+# The original asset files and base GitHub Pages URL remain unchanged.
+import hashlib
+def asset_version(filename):
+    return hashlib.sha256(Path(filename).read_bytes()).hexdigest()[:12]
+
+css_version = asset_version("site_v2.css")
+js_version = asset_version("site_v2.js")
+css_url = f"site_v2.css?v={css_version}"
+js_url = f"site_v2.js?v={js_version}"
+if 'href="site_v2.css"' not in html and 'href="site_v2.css?v=' not in html:
     if html.count("</head>") != 1:
         raise RuntimeError("Unexpected document head")
-    html = html.replace("</head>", '<link rel="stylesheet" href="site_v2.css"/>\n<script>if("scrollRestoration" in history){history.scrollRestoration="manual"};window.scrollTo(0,0)</script>\n</head>', 1)
-if 'src="site_v2.js"' not in html:
+    html = html.replace("</head>", f'<link rel="stylesheet" href="{css_url}"/>\n<script>if("scrollRestoration" in history){{history.scrollRestoration="manual"}};window.scrollTo(0,0)</script>\n</head>', 1)
+if 'src="site_v2.js"' not in html and 'src="site_v2.js?v=' not in html:
     if html.count("</body>") != 1:
         raise RuntimeError("Unexpected document body")
-    html = html.replace("</body>", '<script src="site_v2.js" defer></script>\n</body>', 1)
+    html = html.replace("</body>", f'<script src="{js_url}" defer></script>\n</body>', 1)
 
 site.write_text(html, encoding="utf-8")
 print(f"Enhanced website: {original_size:,} to {site.stat().st_size:,} bytes; media unmodified.")
