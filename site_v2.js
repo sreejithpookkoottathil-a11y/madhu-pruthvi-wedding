@@ -375,8 +375,8 @@
    const z=item.code==='IN'?'Asia/Kolkata':(item.zones.includes(selectedZone)?selectedZone:item.zones[0]);
    city.value=z;setZone(z,item.label+(item.zones.length>1?' · '+zoneName(z):''));
  };
- const showCountries=(query='')=>{
-   const selected=country.value||'IN',q=query.trim().toLocaleLowerCase('en');
+ const showCountries=(query='',preferredCode)=>{
+   const selected=preferredCode||country.value||'IN',q=query.trim().toLocaleLowerCase('en');
    country.replaceChildren();
    const matched=countries.filter(x=>!q||x.label.toLocaleLowerCase('en').includes(q)||x.code.toLowerCase().includes(q));
    if(!matched.length){const option=new Option('No matching countries','');option.disabled=true;country.add(option);return;}
@@ -384,8 +384,24 @@
    country.value=matched.some(x=>x.code===selected)?selected:matched[0].code;
    updateCountry();
  };
- search.addEventListener('input',()=>showCountries(search.value));
- country.addEventListener('change',()=>{search.value='';updateCountry()});
+ // Searching narrows the list temporarily. Selection or clearing search restores
+ // every country while preserving the guest's current choice.
+ const restoreAllCountries=()=>{
+   const selected=country.value||'IN';
+   search.value='';
+   showCountries('',selected);
+ };
+ const resetCountryButton=document.createElement('button');
+ resetCountryButton.type='button';
+ resetCountryButton.className='wc-show-all-countries';
+ resetCountryButton.textContent='Show all countries';
+ resetCountryButton.setAttribute('aria-label','Clear search and show all countries');
+ search.closest('.wc-field').appendChild(resetCountryButton);
+ const syncSearchReset=()=>{resetCountryButton.hidden=!search.value.trim()};
+ search.addEventListener('input',()=>{showCountries(search.value);syncSearchReset()});
+ search.addEventListener('search',()=>{if(!search.value)restoreAllCountries();syncSearchReset()});
+ resetCountryButton.addEventListener('click',()=>{restoreAllCountries();syncSearchReset();country.focus()});
+ country.addEventListener('change',()=>{restoreAllCountries();syncSearchReset()});
  city.addEventListener('change',()=>{const x=countries.find(x=>x.code===country.value);if(x)setZone(city.value,x.label+' · '+zoneName(city.value))});
  el('wc-detect').addEventListener('click',()=>{
    const zone=Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Kolkata';
