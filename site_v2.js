@@ -177,8 +177,8 @@
     }
   }
 
-  /* Restore all eight original embedded photographs and captions in a
-     scrollable, staggered layout, so no one must discover a hidden slider. */
+  /* Cinematic photo journey v3. Original image nodes, text nodes, and order are
+     moved intact from the hidden legacy album. No assets or captions are replaced. */
   const memories = by('memories');
   const stage=by('memoryStage');
   const album=by('memoryAlbum');
@@ -186,19 +186,89 @@
     const figures = [...stage.querySelectorAll('figure[data-memory-index]')]
       .sort((a,b)=>Number(a.dataset.memoryIndex)-Number(b.dataset.memoryIndex));
     if(figures.length===8){
+      const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+      const revealIndices=new Set([0,2,6]); // Portraits with useful full-body space
       const collage=document.createElement('div');
-      collage.className='memory-collage';
+      collage.className='memory-collage memory-story-v3';
       collage.setAttribute('aria-label','Our eight photographs and memories');
+      const reveals=[];
       figures.forEach((fig,i)=>{
         fig.classList.remove('memory-slide','is-current','is-before','is-exiting','memory-revealing');
-        fig.classList.add('memory-collage-item');
+        fig.classList.add('memory-collage-item','story-panel');
+        fig.classList.add(revealIndices.has(i)?'story-panel--reveal':'story-panel--integrated');
+        if(i===3)fig.classList.add('story-panel--caption-top');
+        if(i===7)fig.classList.add('story-panel--landscape');
         fig.removeAttribute('aria-hidden');
         fig.setAttribute('aria-label','Memory '+(i+1)+' of 8');
-        const img=fig.querySelector('img');
-        if(img){img.loading=i<2?'eager':'lazy';img.removeAttribute('style')}
+        const area=fig.querySelector('.memory-photo-area');
+        const img=fig.querySelector('img.memory-photo');
+        const caption=fig.querySelector('figcaption.memory-caption');
+        if(!area||!img||!caption)return;
+        // Only rearrange existing DOM. Existing heading, caption and image remain byte-for-byte.
+        area.appendChild(caption);
+        img.loading=i<2?'eager':'lazy';
+        img.decoding='async';
+        img.removeAttribute('style');
+        if(revealIndices.has(i))reveals.push({fig,area,img,travel:0});
         collage.appendChild(fig);
       });
       album.insertAdjacentElement('afterend',collage);
+      // Scroll measurements use the natural image aspect ratio. A clipped window
+      // is always shorter than the rendered picture, so no empty strip appears.
+      const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+      const measure=()=>{
+        for(const item of reveals){
+          const w=item.area.clientWidth;
+          if(!w||!item.img.naturalWidth||!item.img.naturalHeight)continue;
+          const full=w*item.img.naturalHeight/item.img.naturalWidth;
+          const windowH=Math.min(full,clamp(full*.62,250,570));
+          item.travel=Math.max(0,full-windowH);
+          item.area.style.setProperty('--story-window-height',windowH+'px');
+          item.fig.classList.toggle('story-panel--can-travel',item.travel>16);
+        }
+        update();
+      };
+      let frame=0;
+      const update=()=>{
+        frame=0;
+        for(const item of reveals){
+          if(reduceMotion.matches||item.travel<=0){
+            item.area.style.setProperty('--story-shift','0px');
+            continue;
+          }
+          const rect=item.area.getBoundingClientRect();
+          const vh=window.innerHeight||document.documentElement.clientHeight;
+          const progress=clamp((vh-rect.top)/(vh+rect.height),0,1);
+          item.area.style.setProperty('--story-shift',(-item.travel*progress).toFixed(2)+'px');
+        }
+      };
+      const schedule=()=>{
+        if(!frame)frame=requestAnimationFrame(update);
+      };
+      reveals.forEach(({img})=>{
+        if(img.complete&&img.naturalWidth) return;
+        img.addEventListener('load',measure,{once:true});
+      });
+      if('ResizeObserver' in window){
+        const ro=new ResizeObserver(()=>measure());
+        ro.observe(collage);
+      }else window.addEventListener('resize',measure,{passive:true});
+      window.addEventListener('resize',schedule,{passive:true});
+      window.addEventListener('scroll',schedule,{passive:true});
+      reduceMotion.addEventListener?.('change',()=>{measure();schedule()});
+      if('IntersectionObserver' in window && !reduceMotion.matches){
+        const observer=new IntersectionObserver(entries=>{
+          entries.forEach(entry=>{
+            if(entry.isIntersecting){
+              entry.target.classList.add('story-panel--visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },{rootMargin:'0px 0px 70px 0px',threshold:.03});
+        collage.querySelectorAll('.story-panel').forEach(fig=>observer.observe(fig));
+      }else collage.querySelectorAll('.story-panel').forEach(fig=>fig.classList.add('story-panel--visible'));
+      requestAnimationFrame(measure);
     }
   }
+
 })();
