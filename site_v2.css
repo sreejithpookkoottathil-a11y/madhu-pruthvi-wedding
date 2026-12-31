@@ -417,3 +417,47 @@
   text-decoration:underline;text-underline-offset:3px;cursor:pointer;
 }
 #finale .wedding-countdown .wc-show-all-countries[hidden]{display:none!important}
+
+/* A single searchable filter-style country picker on the closing page. */
+#finale .wedding-countdown .wc-location-controls{grid-template-columns:1fr}
+#finale .wedding-countdown .wc-combobox{position:relative;z-index:8;min-width:0}
+#finale .wedding-countdown .wc-country-trigger{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;min-height:48px;box-sizing:border-box;
+  border:1px solid rgba(214,167,106,.7);border-radius:10px;
+  background:#fff8ef;color:#40212b;padding:10px 14px;
+  font:500 15px/1.4 Manrope,Arial,sans-serif;cursor:pointer;
+  text-align:left;
+}
+#finale .wedding-countdown .wc-country-trigger .wc-chevron{font-size:23px;line-height:1;color:#704250}
+#finale .wedding-countdown .wc-country-trigger[aria-expanded="true"] .wc-chevron{transform:rotate(180deg)}
+#finale .wedding-countdown .wc-country-panel{
+  position:relative;width:100%;box-sizing:border-box;margin-top:6px;
+  background:#fff9f0;color:#442433;
+  border:1px solid rgba(214,167,106,.8);border-radius:11px;
+  padding:10px;box-shadow:0 10px 28px rgba(14,3,9,.21);
+}
+#finale .wedding-countdown .wc-country-panel[hidden]{display:none!important}
+#finale .wedding-countdown .wc-country-panel input[type="search"]{
+  display:block;width:100%;height:44px;padding:8px 12px;
+  box-sizing:border-box;border:1px solid #c8a86f;border-radius:8px;
+  background:#fff;color:#3c2631;font:500 16px/1.4 Manrope,Arial,sans-serif;
+}
+#finale .wedding-countdown .wc-country-options{
+  max-height:215px;overflow-y:auto;overscroll-behavior:contain;
+  margin-top:6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;
+}
+#finale .wedding-countdown .wc-country-option{
+  display:block;width:100%;border:0;border-bottom:1px solid rgba(136,99,69,.12);
+  background:transparent;color:#442433;
+  padding:11px 10px;text-align:left;
+  font:500 14px/1.35 Manrope,Arial,sans-serif;cursor:pointer;
+}
+#finale .wedding-countdown .wc-country-option[aria-selected="true"]{
+  color:#652439;background:#f2e3cd;font-weight:700;border-radius:6px;
+}
+#finale .wedding-countdown .wc-country-option:focus-visible,
+#finale .wedding-countdown .wc-country-trigger:focus-visible{
+  outline:2px solid #b78b45;outline-offset:2px;
+}
+#finale .wedding-countdown .wc-country-empty{margin:12px 3px;color:#77535b;font-size:13px}
