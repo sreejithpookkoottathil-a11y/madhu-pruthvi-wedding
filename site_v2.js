@@ -10,7 +10,7 @@
      at the upper right of EACH chapter, not fixed to the phone viewport. */
   const masterMusicButton = by('music');
   if (masterMusicButton) {
-    const pageSections = document.querySelectorAll('main > section:not(#theatre)');
+    const pageSections = document.querySelectorAll('#details > section.chapter');
     const pageMusicButtons = [];
     const syncMusicButtons = () => {
       pageMusicButtons.forEach(btn => {
