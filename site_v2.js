@@ -333,13 +333,11 @@
    <div class="wc-ornament" aria-hidden="true">✦ &nbsp; ❦ &nbsp; ✦</div>
    <div class="wc-kicker">THE MOMENT WE SAY FOREVER</div>
    <h3>Counting down to <em>our forever</em></h3>
-   <div class="wc-event">Wednesday, 20 January 2027 · 12:40 PM IST</div>
-   <div class="wc-loc-header"><span aria-hidden="true">🌐</span> Your time zone</div>
    <div class="wc-location-controls">
     <div class="wc-field wc-combobox">
       <span id="wc-country-label">Choose country</span>
       <button type="button" id="wc-country-trigger" class="wc-country-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="wc-country-options" aria-labelledby="wc-country-label wc-country-chosen">
-        <span id="wc-country-chosen">🇮🇳 India</span><span class="wc-chevron" aria-hidden="true">⌄</span>
+        <span id="wc-country-chosen">🇮🇳 India</span><span class="wc-chevron" aria-hidden="true"><span class="wc-chevron-shape"></span></span>
       </button>
       <div id="wc-country-panel" class="wc-country-panel" hidden>
         <input id="wc-country-search" type="search" placeholder="Search or scroll countries…" autocomplete="off" aria-label="Filter countries" aria-controls="wc-country-options">
