@@ -6,6 +6,14 @@
   const curtain = by('tassel');
   const root = document.documentElement;
 
+  /* Keep the ORIGINAL music toggle available throughout the invitation.
+     Moving the same element preserves the existing audio click handler and state. */
+  const globalMusicBar = by('music')?.closest('.controlbar');
+  if (globalMusicBar && globalMusicBar.parentNode !== document.body) {
+    document.body.appendChild(globalMusicBar);
+    globalMusicBar.classList.add('music-control--global');
+  }
+
   /* Restore the beginning on browser refresh, including iOS Safari. */
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.addEventListener('pageshow', e => {
@@ -209,6 +217,18 @@
         img.loading=i<2?'eager':'lazy';
         img.decoding='async';
         img.removeAttribute('style');
+        if(!revealIndices.has(i)){
+          // Match each static window to its ORIGINAL JPEG aspect ratio.
+          // No vertical letterboxing, padding, stretching, or cropping.
+          const setNaturalRatio=()=>{
+            if(img.naturalWidth && img.naturalHeight)
+              area.style.setProperty('--story-natural-ratio',img.naturalWidth+' / '+img.naturalHeight);
+          };
+          if(img.complete && img.naturalWidth) setNaturalRatio();
+          else img.addEventListener('load',setNaturalRatio,{once:true});
+          const knownRatios={1:'768 / 1024',3:'1200 / 1600',4:'1200 / 1600',5:'854 / 1280',7:'1200 / 801'};
+          area.style.setProperty('--story-natural-ratio',knownRatios[i]);
+        }
         if(revealIndices.has(i))reveals.push({fig,area,img,travel:0});
         collage.appendChild(fig);
       });
