@@ -6,12 +6,31 @@
   const curtain = by('tassel');
   const root = document.documentElement;
 
-  /* Keep the ORIGINAL music toggle available throughout the invitation.
-     Moving the same element preserves the existing audio click handler and state. */
-  const globalMusicBar = by('music')?.closest('.controlbar');
-  if (globalMusicBar && globalMusicBar.parentNode !== document.body) {
-    document.body.appendChild(globalMusicBar);
-    globalMusicBar.classList.add('music-control--global');
+  /* Keep the original button on the curtain, and show a separate proxy
+     at the upper right of EACH chapter, not fixed to the phone viewport. */
+  const masterMusicButton = by('music');
+  if (masterMusicButton) {
+    const pageSections = document.querySelectorAll('main > section:not(#theatre)');
+    const pageMusicButtons = [];
+    const syncMusicButtons = () => {
+      pageMusicButtons.forEach(btn => {
+        const muted = masterMusicButton.getAttribute('aria-label') === 'Unmute music';
+        btn.setAttribute('aria-label', muted ? 'Unmute music' : 'Mute music');
+        btn.setAttribute('title', muted ? 'Unmute music' : 'Mute music');
+        btn.setAttribute('aria-pressed', String(!muted));
+        btn.textContent = muted ? '♪' : '♫';
+      });
+    };
+    pageSections.forEach(section => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chapter-music-toggle';
+      btn.addEventListener('click', () => masterMusicButton.click());
+      section.appendChild(btn);
+      pageMusicButtons.push(btn);
+    });
+    new MutationObserver(syncMusicButtons).observe(masterMusicButton,{attributes:true,attributeFilter:['aria-label']});
+    syncMusicButtons();
   }
 
   /* Restore the beginning on browser refresh, including iOS Safari. */
