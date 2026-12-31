@@ -321,12 +321,8 @@
  const instant=Date.UTC(2027,0,20,7,10,0);
  const names=new Intl.DisplayNames(['en'],{type:'region'});
  const countries=Object.keys(countryZones).map(code=>({code,label:names.of(code)||code,zones:countryZones[code]}));
- const popular=['IN','AE','GB','US','CA','AU','SE','DE','SG'];
- countries.sort((a,b)=>{
-   const ai=popular.indexOf(a.code),bi=popular.indexOf(b.code);
-   if(ai>=0||bi>=0)return (ai<0?999:ai)-(bi<0?999:bi);
-   return a.label.localeCompare(b.label);
- });
+ // India first; every other country in true A–Z order.
+ countries.sort((a,b)=>a.code==='IN'?-1:b.code==='IN'?1:a.label.localeCompare(b.label,'en'));
  const flag=code=>[...code.toUpperCase()].map(x=>String.fromCodePoint(127397+x.charCodeAt(0))).join('');
  const zoneName=z=>z.split('/').slice(1).join(' · ').replaceAll('_',' ')||z;
  const section=document.createElement('section');
@@ -340,8 +336,18 @@
    <div class="wc-event">Wednesday, 20 January 2027 · 12:40 PM IST</div>
    <div class="wc-loc-header"><span aria-hidden="true">🌐</span> Your time zone</div>
    <div class="wc-location-controls">
-    <label class="wc-field"><span>Find a country</span><input id="wc-country-search" type="search" placeholder="Search a country…" autocomplete="off" aria-label="Search countries"></label>
-    <label class="wc-field"><span>Choose country</span><select id="wc-country" aria-label="Select country"></select></label>
+    <div class="wc-field wc-combobox">
+      <span id="wc-country-label">Choose country</span>
+      <button type="button" id="wc-country-trigger" class="wc-country-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="wc-country-options" aria-labelledby="wc-country-label wc-country-chosen">
+        <span id="wc-country-chosen">🇮🇳 India</span><span class="wc-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div id="wc-country-panel" class="wc-country-panel" hidden>
+        <input id="wc-country-search" type="search" placeholder="Search or scroll countries…" autocomplete="off" aria-label="Filter countries" aria-controls="wc-country-options">
+        <div id="wc-country-options" class="wc-country-options" role="listbox" aria-label="Countries"></div>
+        <p id="wc-country-empty" class="wc-country-empty" hidden>No matching countries</p>
+      </div>
+      <select id="wc-country" hidden tabindex="-1" aria-hidden="true"></select>
+    </div>
     <label class="wc-field wc-city-wrap" id="wc-city-wrap" hidden><span>Choose city / time zone</span><select id="wc-city" aria-label="Choose city or time zone"></select></label>
    </div>
    <button id="wc-detect" class="wc-detect" type="button">⌖ Use my device’s time zone</button>
@@ -357,6 +363,7 @@
    <div class="wc-tip">A single beautiful moment, wherever you are in the world.</div>`;
  back.before(section);
  const el=id=>section.querySelector('#'+id),search=el('wc-country-search'),country=el('wc-country'),city=el('wc-city'),cityWrap=el('wc-city-wrap');
+ const trigger=el('wc-country-trigger'),chosen=el('wc-country-chosen'),panel=el('wc-country-panel'),optionsList=el('wc-country-options'),empty=el('wc-country-empty');
  const localTime=el('wc-time'),localDate=el('wc-date'),locationText=el('wc-location');
  const pad=n=>String(n).padStart(2,'0');
  let selectedZone='Asia/Kolkata';
@@ -375,38 +382,85 @@
    const z=item.code==='IN'?'Asia/Kolkata':(item.zones.includes(selectedZone)?selectedZone:item.zones[0]);
    city.value=z;setZone(z,item.label+(item.zones.length>1?' · '+zoneName(z):''));
  };
- const showCountries=(query='',preferredCode)=>{
-   const selected=preferredCode||country.value||'IN',q=query.trim().toLocaleLowerCase('en');
-   country.replaceChildren();
-   const matched=countries.filter(x=>!q||x.label.toLocaleLowerCase('en').includes(q)||x.code.toLowerCase().includes(q));
-   if(!matched.length){const option=new Option('No matching countries','');option.disabled=true;country.add(option);return;}
-   matched.forEach(x=>country.add(new Option(flag(x.code)+' '+x.label,x.code)));
-   country.value=matched.some(x=>x.code===selected)?selected:matched[0].code;
-   updateCountry();
- };
- // Searching narrows the list temporarily. Selection or clearing search restores
- // every country while preserving the guest's current choice.
- const restoreAllCountries=()=>{
-   const selected=country.value||'IN';
+ // The searchable dropdown is one control: opening it always shows all countries.
+ // The original hidden select remains the single source of truth for time-zone logic.
+ let countryOpen=false;
+ const closeCountry=()=>{
+   countryOpen=false;panel.hidden=true;
+   trigger.setAttribute('aria-expanded','false');
    search.value='';
-   showCountries('',selected);
  };
- const resetCountryButton=document.createElement('button');
- resetCountryButton.type='button';
- resetCountryButton.className='wc-show-all-countries';
- resetCountryButton.textContent='Show all countries';
- resetCountryButton.setAttribute('aria-label','Clear search and show all countries');
- search.closest('.wc-field').appendChild(resetCountryButton);
- const syncSearchReset=()=>{resetCountryButton.hidden=!search.value.trim()};
- search.addEventListener('input',()=>{showCountries(search.value);syncSearchReset()});
- search.addEventListener('search',()=>{if(!search.value)restoreAllCountries();syncSearchReset()});
- resetCountryButton.addEventListener('click',()=>{restoreAllCountries();syncSearchReset();country.focus()});
- country.addEventListener('change',()=>{restoreAllCountries();syncSearchReset()});
+ const renderCountryOptions=(query='')=>{
+   optionsList.replaceChildren();
+   const q=query.trim().toLocaleLowerCase('en');
+   const matches=countries.filter(x=>!q||x.label.toLocaleLowerCase('en').includes(q)||x.code.toLowerCase().includes(q));
+   empty.hidden=matches.length>0;
+   const fragment=document.createDocumentFragment();
+   matches.forEach(item=>{
+     const option=document.createElement('button');
+     option.type='button';
+     option.className='wc-country-option';
+     option.setAttribute('role','option');
+     option.setAttribute('aria-selected',String(item.code===country.value));
+     option.dataset.code=item.code;
+     option.textContent=flag(item.code)+' '+item.label;
+     fragment.appendChild(option);
+   });
+   optionsList.appendChild(fragment);
+   optionsList.scrollTop=0;
+ };
+ const chooseCountry=code=>{
+   country.value=code;
+   updateCountry();
+   const item=countries.find(x=>x.code===code);
+   if(item)chosen.textContent=flag(item.code)+' '+item.label;
+   closeCountry();
+   trigger.focus({preventScroll:true});
+ };
+ const openCountry=()=>{
+   countryOpen=true;panel.hidden=false;
+   trigger.setAttribute('aria-expanded','true');
+   search.value='';
+   renderCountryOptions('');
+   search.focus({preventScroll:true});
+ };
+ trigger.addEventListener('click',()=>countryOpen?closeCountry():openCountry());
+ search.addEventListener('input',()=>renderCountryOptions(search.value));
+ search.addEventListener('keydown',e=>{
+   if(e.key==='Escape'){e.preventDefault();closeCountry();trigger.focus({preventScroll:true})}
+   if(e.key==='Enter'){
+     const first=optionsList.querySelector('[data-code]');
+     if(first){e.preventDefault();chooseCountry(first.dataset.code)}
+   }
+   if(e.key==='ArrowDown'){
+     const first=optionsList.querySelector('[data-code]');
+     if(first){e.preventDefault();first.focus()}
+   }
+ });
+ optionsList.addEventListener('click',e=>{
+   const target=e.target.closest('[data-code]');
+   if(target)chooseCountry(target.dataset.code);
+ });
+ optionsList.addEventListener('keydown',e=>{
+   const items=[...optionsList.querySelectorAll('[data-code]')];
+   const i=items.indexOf(document.activeElement);
+   if(e.key==='Escape'){closeCountry();trigger.focus({preventScroll:true})}
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();if(i>=0)chooseCountry(items[i].dataset.code)}
+   if(e.key==='ArrowDown'&&items[i+1]){e.preventDefault();items[i+1].focus()}
+   if(e.key==='ArrowUp'){e.preventDefault();if(items[i-1])items[i-1].focus();else search.focus()}
+ });
+ document.addEventListener('pointerdown',e=>{if(countryOpen&&!section.querySelector('.wc-combobox').contains(e.target))closeCountry()});
+ document.addEventListener('keydown',e=>{if(countryOpen&&e.key==='Escape'){closeCountry();trigger.focus({preventScroll:true})}});
+ country.addEventListener('change',()=>{
+   const item=countries.find(x=>x.code===country.value);
+   if(item){updateCountry();chosen.textContent=flag(item.code)+' '+item.label}
+   closeCountry();
+ });
  city.addEventListener('change',()=>{const x=countries.find(x=>x.code===country.value);if(x)setZone(city.value,x.label+' · '+zoneName(city.value))});
  el('wc-detect').addEventListener('click',()=>{
    const zone=Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Kolkata';
    const item=countries.find(x=>x.zones.includes(zone))||(zone==='Asia/Calcutta'?countries.find(x=>x.code==='IN'):null);
-   if(item){search.value='';showCountries('');country.value=item.code;updateCountry();if(item.zones.includes(zone)){city.value=zone;setZone(zone,item.label+(item.zones.length>1?' · '+zoneName(zone):''))}}
+   if(item){country.value=item.code;updateCountry();chosen.textContent=flag(item.code)+' '+item.label;closeCountry();if(item.zones.includes(zone)){city.value=zone;setZone(zone,item.label+(item.zones.length>1?' · '+zoneName(zone):''))}}
    else setZone(zone,zoneName(zone));
  });
  const tick=()=>{
@@ -417,7 +471,8 @@
    el('wc-seconds').textContent=pad(total%60);
    if(!delta)section.querySelector('.wc-kicker').textContent='OUR FOREVER HAS BEGUN';
  };
- showCountries('');country.value='IN';updateCountry();tick();
+ countries.forEach(x=>country.add(new Option(flag(x.code)+' '+x.label,x.code)));
+ country.value='IN';updateCountry();chosen.textContent='🇮🇳 India';tick();
  setInterval(tick,1000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 })();
