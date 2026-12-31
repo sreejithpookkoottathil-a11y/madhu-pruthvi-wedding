@@ -75,44 +75,146 @@
 .wedding-calendar .cal-directions svg{height:20px;width:20px}
 .wedding-calendar .cal-close{display:block;margin:11px auto 0;border:0;background:none;cursor:pointer;color:#804a4f;font:600 13px Manrope,Arial,sans-serif;padding:8px}
 @keyframes calReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-/* Scroll-down photo story replaces the hidden carousel's arrows and pagination. */
-#memories .memory-album{display:none!important}
+/* Photo story v3: purposefully scoped to #memories only. */
+#memories .memory-album,
 #memories .memory-guide{display:none!important}
-#memories .memory-collage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(17px,3vw,39px);
-  width:min(100%,950px);margin:26px auto 20px;align-items:start}
-#memories .memory-collage-item{position:relative!important;inset:auto!important;display:block!important;
- width:100%;margin:0!important;opacity:1!important;visibility:visible!important;
- transform:none!important;pointer-events:auto!important;
- background:transparent!important;box-shadow:none!important;transition:none!important;
- content-visibility:auto;contain-intrinsic-size:auto 450px}
-#memories .memory-collage-item:nth-child(2n){margin-top:75px!important}
-#memories .memory-collage-item:nth-child(4n+1){transform:rotate(-1.1deg)!important}
-#memories .memory-collage-item:nth-child(4n+2){transform:rotate(1.3deg)!important}
-#memories .memory-collage-item:nth-child(4n+3){transform:rotate(.7deg)!important}
-#memories .memory-collage-item .memory-photo-area{height:auto!important;max-height:none!important;
- background:transparent!important;display:block!important;overflow:hidden;
- border:0!important;outline:0!important;box-shadow:none!important}
-#memories .memory-collage-item .memory-photo-glow{display:none!important}
-#memories .memory-collage-item .memory-photo{display:block!important;position:relative!important;
- width:100%!important;height:auto!important;max-height:none!important;max-width:100%!important;
- object-fit:contain!important;object-position:center!important;transform:none!important;
+#memories .memory-story-v3{
+  box-sizing:border-box;
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:clamp(22px,4.5vw,58px) 0;
+  width:min(100%,900px);
+  margin:clamp(22px,4vw,42px) auto 16px;
+  padding:0 clamp(8px,1.6vw,16px);
 }
-#memories .memory-collage-item .memory-caption{background:none!important;border:0!important;
- padding:12px 2px 0!important;min-height:0!important;color:#ffedce!important;
- text-align:center!important;display:block!important}
-#memories .memory-collage-item .memory-caption *{color:#ffedce!important;text-shadow:0 2px 6px rgba(20,3,8,.45)}
-#memories .memory-collage-item .memory-caption p{font-size:clamp(19px,3vw,27px)!important;line-height:1.2!important}
-#memories .memory-collage-item .memory-caption .memory-caption-heading{font-size:12px!important}
+#memories .memory-story-v3 .story-panel{
+  position:relative!important;inset:auto!important;
+  grid-column:2/span 10;
+  display:block!important;width:100%;min-width:0;
+  margin:0!important;overflow:visible!important;
+  opacity:1!important;visibility:visible!important;
+  transform:none!important;pointer-events:auto!important;
+  border:0!important;outline:0!important;
+  background:transparent!important;box-shadow:none!important;
+  filter:none!important;
+}
+#memories .memory-story-v3 .story-panel--integrated:nth-child(4n+2){grid-column:3/span 9}
+#memories .memory-story-v3 .story-panel--integrated:nth-child(4n+4){grid-column:2/span 10}
+#memories .memory-story-v3 .story-panel--landscape{grid-column:1/-1}
+#memories .memory-story-v3 .story-panel .memory-photo-area{
+  --story-shift:0px;
+  position:relative!important;display:block!important;
+  overflow:hidden!important;isolation:isolate;
+  width:100%;min-height:0!important;
+  height:auto!important;max-height:none!important;
+  padding:0!important;margin:0!important;
+  border:0!important;outline:0!important;
+  border-radius:clamp(10px,2vw,18px)!important;
+  background:#2a0b17!important;
+  box-shadow:0 14px 35px rgba(10,2,9,.22)!important;
+}
+#memories .memory-story-v3 .story-panel--reveal .memory-photo-area{
+  height:var(--story-window-height, min(70vw,470px))!important;
+  max-height:none!important;
+}
+#memories .memory-story-v3 .story-panel .memory-photo-glow{display:none!important}
+#memories .memory-story-v3 .story-panel .memory-photo{
+  display:block!important;position:relative!important;
+  width:100%!important;max-width:100%!important;
+  height:auto!important;max-height:none!important;
+  min-height:0!important;object-fit:contain!important;
+  object-position:center!important;
+  border:0!important;outline:0!important;
+  box-shadow:none!important;
+  opacity:1!important;filter:none!important;
+  transform:none!important;
+  pointer-events:none;
+}
+#memories .memory-story-v3 .story-panel--reveal .memory-photo{
+  position:absolute!important;top:0!important;left:0!important;
+  transform:translate3d(0,var(--story-shift),0)!important;
+  will-change:transform;
+}
+#memories .memory-story-v3 .story-panel .memory-photo-area::after{
+  content:"";position:absolute;z-index:2;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 33%,rgba(20,3,12,.07) 56%,rgba(18,2,9,.85) 100%);
+}
+#memories .memory-story-v3 .story-panel--caption-top .memory-photo-area::after{
+  background:linear-gradient(180deg,rgba(18,2,9,.83),rgba(18,2,9,.18) 37%,transparent 66%);
+}
+#memories .memory-story-v3 .story-panel .memory-caption{
+  position:absolute!important;inset:auto 0 0!important;
+  z-index:3;display:flex!important;
+  flex-direction:column;justify-content:end;align-items:center;
+  gap:6px;width:100%;height:auto!important;min-height:0!important;
+  box-sizing:border-box!important;
+  padding:clamp(22px,5vw,45px) clamp(17px,5vw,44px) clamp(20px,5vw,39px)!important;
+  margin:0!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;
+  text-align:center!important;
+  color:#fff5e7!important;
+}
+#memories .memory-story-v3 .story-panel--caption-top .memory-caption{
+  inset:0 0 auto!important;
+  justify-content:start;
+  padding:clamp(20px,5vw,45px) clamp(17px,5vw,44px) 20px!important;
+}
+#memories .memory-story-v3 .story-panel .memory-caption-label{
+  display:block!important;
+  font:700 clamp(10px,1.5vw,13px)/1.4 Manrope,Arial,sans-serif!important;
+  letter-spacing:.18em!important;text-transform:uppercase!important;
+  color:#efd6a4!important;text-shadow:0 1px 8px rgba(0,0,0,.6)!important;
+}
+#memories .memory-story-v3 .story-panel .memory-caption p{
+  display:block!important;margin:0!important;
+  font:italic 500 clamp(20px,3.4vw,35px)/1.12 'Cormorant Garamond',Georgia,serif!important;
+  color:#fff7e9!important;max-width:660px!important;
+  text-shadow:0 2px 12px rgba(0,0,0,.8)!important;
+  overflow-wrap:normal;
+}
+#memories .memory-story-v3 .story-panel--visible{
+  animation:storySoftEnter .55s ease-out both;
+}
+@keyframes storySoftEnter{
+  from{opacity:.7;filter:brightness(.87)}
+  to{opacity:1;filter:brightness(1)}
+}
 @media(max-width:650px){
- #memories .memory-collage{display:flex;flex-direction:column;gap:30px;margin:22px auto}
- #memories .memory-collage-item{width:88%!important;max-width:500px;align-self:flex-start}
- #memories .memory-collage-item:nth-child(even){align-self:flex-end;margin-top:0!important}
- #memories .memory-collage-item .memory-caption{padding-inline:4px!important}
- #memories .memory-collage-item .memory-caption p{font-size:clamp(21px,5vw,28px)!important}
+  #memories .memory-story-v3{
+    width:100%;padding-inline:clamp(5px,2.6vw,12px);
+    gap:clamp(20px,6vw,34px);
+    grid-template-columns:repeat(12,minmax(0,1fr));
+  }
+  #memories .memory-story-v3 .story-panel,
+  #memories .memory-story-v3 .story-panel--integrated:nth-child(4n+2),
+  #memories .memory-story-v3 .story-panel--integrated:nth-child(4n+4),
+  #memories .memory-story-v3 .story-panel--landscape{grid-column:1/-1}
+  #memories .memory-story-v3 .story-panel .memory-caption{
+    padding:22px 19px 19px!important;
+  }
+  #memories .memory-story-v3 .story-panel--caption-top .memory-caption{
+    padding:19px 16px!important;
+  }
+  #memories .memory-story-v3 .story-panel .memory-caption p{
+    font-size:clamp(19px,5.1vw,27px)!important;
+    line-height:1.12!important;
+  }
 }
 @media(prefers-reduced-motion:reduce){
- #pullLabel,#theatre .next::after{animation:none!important}
- .wedding-calendar .cal-detail{animation:none!important}
+  #memories .memory-story-v3 .story-panel--visible{animation:none!important}
+  #memories .memory-story-v3 .story-panel--reveal .memory-photo{
+    transform:none!important;will-change:auto!important
+  }
+  #memories .memory-story-v3 .story-panel--reveal .memory-photo-area{
+    height:auto!important
+  }
+  #memories .memory-story-v3 .story-panel--reveal .memory-photo{
+    position:relative!important
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #pullLabel,#theatre .next::after{animation:none!important}
+  .wedding-calendar .cal-detail{animation:none!important}
 }
 
 /* Three storybook date emblems: music, mangalsutra, and heart. */
