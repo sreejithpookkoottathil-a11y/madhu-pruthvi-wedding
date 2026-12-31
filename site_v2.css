@@ -300,31 +300,36 @@
 .wedding-calendar .cal-detail--22{--scene-image:url("data:image/webp;base64,UklGRogJAABXRUJQVlA4IHwJAAAwXwCdASoEAVsBP1mmyF0yLKgsp/SqIkArCWVu+rVNKXyv42BsWTMdQOZzxt5xcjQFx1yOOUwROih//vWL9/k9WpQFDkc20RAc20RAc20U3MZvNYwSA49HVNWiVBEDYSw2Dit69t7h6wGPZttVyzNAcsIi3wBBoA2NqCQkD8WI0KdIunkU4sbPTvTc8COi88WHjsZSvNbbWILdu5b40KYMy822nCnQUzC8b/8j481Nf3fWk7ucsMLU7v/F0rzsLBRBgF76l9a7WKY0HST6tsCyHLEkYt4kVSgcSYzmr4nBEjkN4h74GIUzd8fcUOIJkuILOXy41rXVZUAYjcF5kns4dftAXTgnOuDAdEDYlsql4z34ivvEIQSAX+c+mI8lV17V2Hih59VToFnGZq5LwaO6Gnwdj6aVxbj3OEwgmx4Xd8KJcAToQkdimcaeu6z6qrdLhVfTrpc/0ZJzwpZsTfnbXnC4xL073qe3Ded9jE85qDx4gBWH8+oLSOqBA9YQi2Ek0Y6DAoEzkR66h6z81wOAEWcPR5NquhqTUqPRLpkCue8FZVZR9P8QxpL3TVUYl9wMuRA1IS7QEBzqopBlAXBejE/momvPPpq7L2hK1BCpSLPTBnBbigPEhoU3pJD6nO9vXBGEA8Yv4Q9MIdezUCmKpw+J6GEk6Y4Liq0tfAx0fa7YWTjmSePIgisEnpQdL/qAxG8NSBMajJsTJqy+07d1PPw/D6TaAmncOxf8vUB4d3HNPZgkVcKe8c28xgGvnBokKlr1J6d3p9eakUxYa2VOSO2W6nmSg/wLhx5PPwF24jwwhqkDR+nc72n44DqeXvf42oMSML353RnTDqxLx66UXEsCBz1RUjHd1O93doAFQXosrpIq+TGSYYk0Tl3fI/Tndm/sppZDh0IwRK6ffNl/6nKBslSHoI/xOA77uVG+isk5SqYcbVcJ/e5Y/kSBaD7D1IykAeWTrWzLHnHZ2W4OEM0Mp+Wk7uyt7ZtLS5N7APq5xxvsqcylgQVB5Gm3fkJGgAD+/JkaknsyIRFAo9zE4W0ccnNR00xa16QJnKABEnurjnzvzRCdeYJ0qgZIR2Ckbgt5Wu2+fAtY21q/zUciGo3EY/8TBnS8SoHl76vqzeEMv6gOkhHDXR6gFqk6uOD/VDW5lYrHgXHIaNvgPXpKbGbJhAQrFgidgUM6/t5vpHJkujzkYMDLC2RuqWGFizijsa2C9mgZe/Nt9m7A/CWl1ubJUIjL8ZXjVwMNbZ9cZkLQaF/GA5oUUHhYn40r0YxoBHO1nE5AtmYA+qGNTOs1uIjOK/JetXi9wA363OwaXtFafkNXy4cN/xjz+Z7UZN24h5IDd3G/jhX9q+N9+5WFlMlKMRmuXP6nGBOFcorJV3W7a+QhM8UZFdPp/VxF4H3cjyKgM+M23p7lYpAThJr/BWe8m6yXOnqvrCKM2i7F1cLj/xh2qYk73rP0reWImM1RbS0HxvbDulm1jo2eC9l/WqJTCVy6PcW2zzRb+hv9R6Ji54u/tVN4ASwMpzvKBcjrDCB5p2EQrebhjlhbE1NqlLP3ot0q91sM3uEZEjARx/fZRjpaWClXmdF0UEK7/ce1ko6Y/N7rTA40r3WG4JJ+ZVwPumE+IIxlZ+CF+A4KCOE5XfoiGWo1jSX4Yt9HI2BVo5LyDl4ywpO65/VXLIzO8MssDNl5YHCiC+K7Dn0jwR0/4ZbLtHm1jYuSddfjF7EdWMI87HtDWkBxMkYOICnmiuL1jZsUyDcuFSu06Q2XLPCujxrZcT9IurZTa0omikO4GWa/p6iVDlx5dJXz+wGVkGZyFkSNDqGLGaNzBMSK7wtiUZi2oYEDM6vicZXza8JNToQYJHC2NEIVQW/7eEX5LXMoGn+kwHh31TwK2q67VknYtpoGFSNM5SiTtdplEH1icDNyLFdy55oksDkc2zmCV2NHyU13UK99/jxCfsACAjO/sSjNbS/cCsu/IlXW7tFuOazBC5OdDXIlrcPb9LveaWKo2cxdMR5/R0ECdwmEJBm5lLuYjrD8wTWUUqvrtjRNf7NnqLzA86gvtUFC3gmi+UV/IuzRQuZ85+B6pO7WZHCH5IVmEIlNh1KExN52+/6kD/AByiwDL7oPOSW7iLaxN+6nnQbKIDV2E+p/aMQOxh1+A6Z9kYTbXdMV0Zxh7y0CYRNyGoFdr6b7Ngy0nK/B4b9JYSAz4VvZUZ2mLDwAUq68A49CImzsKYbGGM7HMOxC3UgGmG+iU/TEM9/HfPfoSx5cZxsL0zdtJffFAvegXjSTONIEJCw1YFoB/kzdOo+gntO4O2cOAr+8bPtRnmuY2YK4r/APG5osJQM/uxGYLUZR8E7sD1MAgOr78Bm6fzHtIJP3nQEgu7dnlSqGd81cqh1e09D6w92lFxm9uvhfPZeX/nOqDnq2C5VX0D5IgvON5BftjzEk8HGBhM7BhiCw28QMqrv5xzq1S5KY+9Rsm59tFbGl5hPLkH4t7+2BdZ4B7iHZg0yPL8iXQ0rHCi7qyYx7eC1a12HOHQCcNWr8L7JmvhAWGi1wI5yIlqhjlYBEjytr53us/8rd2W9yH4g/+5qZcSkc8hrTuwfcxFBPuhhuWjGYQtJ+k0RSw5+VWqsJauTDMn3DuColoFJNI2HXqON/nakTXzUJa748fc3I66hUk41/qo4tr9aYfKVtojjd3tA5z/q0buWpHKznL2BfqiRQb3QTc/hIXJn1oZ/5W9BkGdPif1ae7KQyUzFicL2ZTK+X2NCKEmzhSeT+kYhF6P2CHtiW9GszCaDIJKPyhmgtMVIe+rtNwiwIOb2avtoZcsqxZqS3stvWnrG/mMHltBHtT42w6vsO5SxtBiF8Nc4wMN8dOwLhYjsQ750W3IpGprRdBDgsM3nqUFfoqnTr9tv2bhppSd2wBcwnICb3QvKiIfYR52GR2QmG9xYGf3CcBp9xr5L3OzdnofUHnMQ9dctyIkfXrBmtQRVVYwDuEieJvyjnk1zTZTfFZoFK0Llq+Db45YrWdlCa+XP0mAAnkn7+aLp+0NyQISL9750o9jDffZ6VQ+zwOWJUKvehK+5l4uxe8hACu/J/kwbSiGq2MAkvxPIFIpnzESbId2Ot4xiCUc0NKkfFjzNnyYAe7lG/E/UcKsAyhl4hVVgeODiQErEm9dJOSDS2W6AwKlQE3Vk4gsHI174kfqT2vWuwV6r9QjF9yuhW6NUjbKGhz8DUXJATAR17wS0CIAAA")}
 @media(max-width:650px){.wedding-calendar .cal-detail::before{background-size:100% auto;opacity:.35}}
 
-/* 31 December: keep the original mute button accessible on every screen. */
-body > .controlbar.music-control--global{
-  position:fixed!important;
-  inset:auto calc(env(safe-area-inset-right,0px) + 14px) auto auto!important;
-  top:calc(env(safe-area-inset-top,0px) + 14px)!important;
-  z-index:2147483000!important;
-  display:flex!important;
-  pointer-events:auto!important;
+/* Chapter-level music button: position within each invitation section,
+   never overlay a random part of the phone screen while scrolling. */
+#theatre .controlbar{position:absolute!important}
+main > section:not(#theatre){position:relative}
+main > section:not(#theatre) > .chapter-music-toggle{
+  position:absolute;top:clamp(20px,3vw,40px);right:clamp(24px,4vw,55px);
+  z-index:18;width:43px;height:43px;display:grid;place-items:center;
+  border:1px solid rgba(220,180,112,.65);border-radius:50%;
+  color:#f5dbab;background:#37131f;
+  font:600 22px/1 Georgia,serif;
+  box-shadow:0 4px 16px rgba(25,5,13,.2);
+  padding:0;cursor:pointer;touch-action:manipulation;
 }
-body > .controlbar.music-control--global #music{
-  width:44px!important;height:44px!important;
-  font-size:21px!important;
-  touch-action:manipulation;
-  box-shadow:0 3px 14px rgba(25,5,13,.35);
+main > section.introduction > .chapter-music-toggle,
+main > section.events > .chapter-music-toggle{
+  color:#512735;background:#fff5e7;
 }
 @media(max-width:650px){
-  body > .controlbar.music-control--global{
-    right:calc(env(safe-area-inset-right,0px) + 10px)!important;
-    top:calc(env(safe-area-inset-top,0px) + 12px)!important;
+  main > section:not(#theatre) > .chapter-music-toggle{
+    top:22px;right:clamp(20px,6vw,34px);width:40px;height:40px;
   }
 }
 
 /* Make the calendar instruction more obvious, leaving date animations intact. */
 .wedding-calendar .cal-note{
-  font-weight:700!important;
+  font-family:Georgia,'Times New Roman',serif!important;
+  font-weight:800!important;
+  font-style:italic!important;
+  color:#68313b!important;
+  text-shadow:.35px 0 currentColor!important;
   animation:calNoteInvite 1.45s ease-in-out infinite!important;
 }
 
@@ -346,3 +351,23 @@ body > .controlbar.music-control--global #music{
   object-position:center!important;
   display:block!important;
 }
+/* Remove the remaining empty top strip on static-only story cards.
+   Scroll-reveal (motion) figures are deliberately excluded. */
+#memories .memory-story-v3 .story-panel--integrated{
+  padding:0!important;
+  border:0!important;
+}
+#memories .memory-story-v3 .story-panel--integrated .memory-photo-area{
+  margin:0!important;
+  vertical-align:top;
+  line-height:0!important;
+  align-content:start!important;
+}
+#memories .memory-story-v3 .story-panel--integrated .memory-photo{
+  top:0!important;
+  bottom:0!important;
+  margin:0!important;
+  padding:0!important;
+  vertical-align:top!important;
+}
+
