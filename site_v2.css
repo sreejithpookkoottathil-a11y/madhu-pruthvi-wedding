@@ -514,3 +514,27 @@
  #finale .wedding-countdown #wc-country-chosen{font-size:17px!important}
  #finale .wedding-countdown #wc-country-trigger{font-size:17px!important}
 }
+
+/* 31 Dec: Match the compact city select typography and dimensions exactly.
+   Keep country flags, searchable menu, and the approved chevron unchanged. */
+#finale .wedding-countdown #wc-country-trigger{
+  height:43px!important;
+  min-height:43px!important;
+  padding:0 10px!important;
+  border-radius:10px!important;
+  background-color:#fff8ef!important;
+  color:#40212b!important;
+  -webkit-text-fill-color:#40212b!important;
+  font-family:Manrope,Arial,sans-serif!important;
+  font-size:13px!important;
+  font-weight:500!important;
+  line-height:1.3!important;
+}
+#finale .wedding-countdown #wc-country-chosen{
+  color:#40212b!important;
+  -webkit-text-fill-color:#40212b!important;
+  font-family:Manrope,Arial,sans-serif!important;
+  font-size:13px!important;
+  font-weight:500!important;
+  line-height:1.3!important;
+}
