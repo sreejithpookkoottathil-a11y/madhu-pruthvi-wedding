@@ -47,8 +47,8 @@
 
   const scrollCue = by('next');
   if (scrollCue) {
-    scrollCue.textContent = 'SCROLL DOWN TO EXPLORE OUR INVITATION';
-    scrollCue.setAttribute('aria-label', 'Scroll down to explore our invitation');
+    scrollCue.textContent = 'EXPLORE OUR INVITATION';
+    scrollCue.setAttribute('aria-label', 'Explore our invitation, scroll down');
   }
 
   /* Prime audio in a genuine mobile user gesture (not muted autoplay).
@@ -156,7 +156,7 @@
         '<p class="cal-intro">TAP A GOLDEN DATE TO REVEAL OUR CELEBRATION</p>'+
         '<div class="cal-grid" role="group" aria-label="January 2027">'+
         weekdays.map(d=>'<span class="cal-weekday">'+d+'</span>').join('')+dates+'</div>'+
-        '<p class="cal-note">A little magic awaits behind each golden date. Tap to peek ✨</p>'+
+        '<p class="cal-note">Click on any highlighted date to know more</p>'+
         '<div id="calDetail" class="cal-detail" hidden aria-live="polite"></div>';
       shell.insertAdjacentElement('beforebegin',calendar);
       let selected = null;
@@ -215,7 +215,7 @@
       .sort((a,b)=>Number(a.dataset.memoryIndex)-Number(b.dataset.memoryIndex));
     if(figures.length===8){
       const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-      const revealIndices=new Set([0,2,6]); // Portraits with useful full-body space
+      const revealIndices=new Set([0,2,4,6]); // Alternate scroll-reveal and static photos, including A Little Closer
       const collage=document.createElement('div');
       collage.className='memory-collage memory-story-v3';
       collage.setAttribute('aria-label','Our eight photographs and memories');
